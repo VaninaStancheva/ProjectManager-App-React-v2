@@ -1,3 +1,53 @@
+# Project Manager App (React + TypeScript + Vite + Firebase)
+
+## Getting started
+
+Requirements: Node 20 (see `.nvmrc`; with nvm run `nvm use`).
+
+```bash
+git clone https://github.com/VaninaStancheva/ProjectManager-App-React-v2.git
+cd ProjectManager-App-React-v2
+cp .env.example .env.local   # then fill in your Firebase web-app config
+npm ci                       # install exact versions from package-lock.json
+npm run dev                  # dev server with hot reload on http://localhost:5173
+```
+
+Production build, tested locally:
+
+```bash
+npm run build     # type-check (tsc) + bundle into dist/
+npm run preview   # serve dist/ on http://localhost:4173
+```
+
+## Deployment (Vercel)
+
+`vercel.json` rewrites every path to `index.html`, so refreshing or opening
+`/dashboard` directly loads the React app (React Router picks the page) instead of a 404.
+Set the `VITE_FIREBASE_*` variables in Vercel → Project → Settings → Environment Variables.
+
+## Environment variables
+
+All config lives in env files, never in source code. Only variables prefixed
+with `VITE_` are exposed to the browser code (`import.meta.env.VITE_...`).
+
+Vite loads files in this order (later wins):
+
+| File                     | When loaded        | Committed? |
+|--------------------------|--------------------|------------|
+| `.env`                   | always             | yes (no secrets) |
+| `.env.local`             | always             | **no**     |
+| `.env.[mode]`            | only in that mode  | yes (no secrets) |
+| `.env.[mode].local`      | only in that mode  | **no**     |
+
+`mode` is `development` for `npm run dev` and `production` for `npm run build`.
+
+To keep local testing away from production data, create a second Firebase
+project (e.g. `pm-app-react-dev`) and put its keys in `.env.development.local`.
+`npm run dev` will then use the dev project, while `npm run build` uses `.env.local`
+(or the variables set on the hosting platform).
+
+---
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
